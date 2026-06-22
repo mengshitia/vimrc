@@ -1,5 +1,5 @@
 Create a symbolic link to use:
 
 ```sh
-ln --symbolic --verbose vimrc ~/.vimrc
+ln --symbolic --verbose $PWD/vimrc ~/.vimrc
 ```
