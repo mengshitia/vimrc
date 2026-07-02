@@ -29,6 +29,11 @@ packadd comment                 " load comment plugin, see :h comment.txt
 
 colorscheme habamax
 
+" map Shift+Ctrl+V as middle click in Insert mode
+if has("clipboard")
+    imap <S-C-V> <MiddleMouse>
+endif
+
 function RemoveTrailingSpace()
     let save_cursor = getcurpos()   " save cursor position
     %substitute/\s*$//              " remove all trailing spaces
@@ -41,7 +46,7 @@ autocmd BufWritePre *.c,*.cpp,*.h,*.py call RemoveTrailingSpace()
 
 " special options for gui feature
 if has("gui_running")
-  set guifont=Monospace\ 16     " set font for gui
-  set guioptions-=T             " no toolbar
-  set mousemodel=popup          " popup menu with right click
+    set guifont=Monospace\ 16     " set font for gui
+    set guioptions-=T             " no toolbar
+    set mousemodel=popup          " popup menu with right click
 endif
