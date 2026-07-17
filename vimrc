@@ -49,4 +49,6 @@ if has("gui_running")
     set guifont=Monospace\ 16     " set font for gui
     set guioptions-=T             " no toolbar
     set mousemodel=popup          " popup menu with right click
+
+    colorscheme catppuccin
 endif
