@@ -44,6 +44,13 @@ endfunction
 " remove trailing space before write to files
 autocmd BufWritePre *.c,*.cpp,*.h,*.py call RemoveTrailingSpace()
 
+" fcitx5
+let fcitx5_state = system('fcitx5-remote')
+" inactivate input method
+autocmd InsertLeave * :silent let fcitx5_state=system('fcitx5-remote')[0] | silent call system('fcitx5-remote -c')
+" restore input method
+autocmd InsertEnter * :silent if fcitx5_state == 2 | call system('fcitx5-remote -o') | endif
+
 " special options for gui feature
 if has("gui_running")
     set guifont=Monospace\ 16     " set font for gui
