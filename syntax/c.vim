@@ -1,9 +1,9 @@
 " Vim syntax file
 " Language: C
 
-" match all functions
-syntax match    cFunction   "\<[a-zA-Z_][a-zA-Z_0-9]*\>[^()]*)("me=e-2
-syntax match    cFunction   "\<[a-zA-Z_][a-zA-Z_0-9]*\>\s*("me=e-1
+" highlight all functions
+syntax match    cFunction   "\h\w*[^()]*)("me=e-2
+syntax match    cFunction   "\h\w*\s*("me=e-1
 highlight link cFunction Function
 
 " member access operator
