@@ -1,0 +1,22 @@
+#!/usr/bin/zsh
+
+# create .vimrc symbolic link
+if [[ ! -f ${HOME}/.vimrc ]]; then
+    ln --symbolic --verbose ${PWD}/vimrc ${HOME}/.vimrc
+fi
+
+# create the .vim directory if not exist
+if [[ ! -d ${HOME}/.vim ]]; then
+    mkdir --parents --verbose ${HOME}/.vim/
+fi
+
+# some sub-folders
+folders=('colors' 'ftplugin' 'plugin' 'syntax')
+
+for folder in ${folders}; do
+    if [[ -d ${folders} && ! -L ${HOME}/.vim/${folder} ]]; then
+        ln --symbolic --verbose ${PWD}/${folder} ${HOME}/.vim/${folder}
+    fi
+done
+
+#vim:set ft=zsh
