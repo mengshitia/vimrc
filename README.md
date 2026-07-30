@@ -1,5 +1,3 @@
-Create a symbolic link to use:
+vimrc, custom colorscheme, plugin, extra syntax, etc.
 
-```sh
-ln --symbolic --verbose $PWD/vimrc ~/.vimrc
-```
+Usage: See `INSTALL`.
