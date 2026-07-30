@@ -2,8 +2,8 @@
 " Language: C
 
 " highlight all functions
-syntax match    cFunction   "\h\w*[^()]*)("me=e-2
-syntax match    cFunction   "\h\w*\s*("me=e-1
+syntax match    cFunction   "\<\h\w*\>[^()]*)("me=e-2
+syntax match    cFunction   "\<\h\w*\>\s*("me=e-1
 highlight link cFunction Function
 
 " highlight some macros
