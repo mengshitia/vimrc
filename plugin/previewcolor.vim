@@ -1,51 +1,89 @@
 " Vim global plugin for viewing color code
 " Author: 梦石 <mengshitia@gmail.com>
 " License: Vim License
-" Last Change: 2026-07-30
+" Last Change: 2026-07-31
 
-" conditional loading:
+" load once
 if exists("g:loaded_previewcolor")
     finish
 endif
 let g:loaded_previewcolor = 1
 
-" XXX 问题：重复性地设置、清除高亮组
-"           没有高亮数量上限
-"           只匹配 #rrggbb 模式
+" XXX 问题：只匹配 #rrggbb 模式
 "           前景色如果太接近背景色会看不清
-" 先这么用着吧
-let w:match_ids = []
-let w:hl_groups = []
+
+" highlight group name prefix
+let s:group_prefix = 'PreviewColorGroup_'
+
+" create/modify highlight group
+function s:AddToHiGroups(color_text)
+    let l:safe_name = substitute(a:color_text, '\X', '', '')
+    let l:group_name = $"{s:group_prefix}{l:safe_name}"
+    if !exists("w:hi_groups")
+        " tracking highlight groups
+        let w:hi_groups = {}
+    endif
+    if !has_key(w:hi_groups, l:group_name)
+        let l:err = hlset([{'name': l:group_name, 'guifg': a:color_text}])
+        if l:err == 0
+            let w:hi_groups[l:group_name] = 1
+        else
+            echoerr $"Fail to create highlight group: {l:group_name}"
+        endif
+    endif
+endfunction
+
+" clear highlight groups
+function s:ClearHiGroups()
+    if empty(w:hi_groups)
+        return
+    endif
+    for group_name in keys(w:hi_groups)
+        let l:err = hlset([{'name': l:group_name, 'cleared': v:true}])
+        if l:err == 0
+            call remove(w:hi_groups, l:group_name)
+        else
+            echoerr $"Fail to clear highlight group: {l:group_name}"
+        endif
+    endfor
+endfunction
+
+" use matchadd() to set highlight for current buffer
+function s:AddMatch(color_text)
+    let l:safe_name = substitute(a:color_text, '\X', '', '')
+    let l:group_name = $"{s:group_prefix}{l:safe_name}"
+    if !exists("b:matches")
+        " per-buffer matches
+        let b:matches = {}
+    endif
+    if !has_key(b:matches, l:group_name)
+        let l:match_id = matchadd(l:group_name, a:color_text)
+        let b:matches[l:group_name] = l:match_id
+    endif
+endfunction
+
+" use matchdelete() to remove highlight for current buffer
+function s:ClearMatches()
+    for group_name in keys(b:matches)
+        call matchdelete(b:matches[l:group_name])
+        call remove(b:matches, l:group_name)
+    endfor
+endfunction
 
 function s:PreviewColor()
     echomsg 'PreviewColor: on'
-    let s:matches = matchbufline('%', '#\x\{6}', 1, '$')
+    let l:match_items = matchbufline('%', '#\(\x\{6}\)\>', 1, '$')
     " match item: { lnum, byteidx, text }
-    for item in s:matches
-        let s:pattern = item.text
-        let s:group_name = 'pc' .. item.text[1:]
-        execute 'highlight' s:group_name 'guifg=' .. s:pattern
-        let s:match_id = matchadd(s:group_name, s:pattern)
-        call add(w:match_ids, s:match_id)
-        call add(w:hl_groups, s:group_name)
+    for match_item in l:match_items
+        let l:color_text = l:match_item.text
+        call s:AddToHiGroups(l:color_text)
+        call s:AddMatch(l:color_text)
     endfor
 endfunction
 
 function s:NoPreviewColor()
     echomsg 'PreviewColor: off'
-    for id in w:match_ids
-        try
-            call matchdelete(id)
-        catch
-            /E803:/
-            " match id not found, ignore
-        endtry
-    endfor
-    let w:match_ids = []
-    for group in w:hl_groups
-        execute 'highlight clear' group
-    endfor
-    let w:hl_groups = []
+    call s:ClearMatches()
 endfunction
 
 " add user commands to toggle preview
