@@ -1,7 +1,9 @@
 " Vim global plugin for viewing color code
 " Author: 梦石 <mengshitia@gmail.com>
 " License: Vim License
-" Last Change: 2026-07-31
+" Last Change: 2026-08-02
+" =============================
+" Usage: :PreviewColor / :NoPreviewColor
 
 " load once
 if exists("g:loaded_previewcolor")
