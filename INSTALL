@@ -14,7 +14,7 @@ fi
 folders=('colors' 'ftplugin' 'plugin' 'syntax')
 
 for folder in ${folders}; do
-    if [[ -d ${folders} && ! -L ${HOME}/.vim/${folder} ]]; then
+    if [[ -d ${folder} && ! -L ${HOME}/.vim/${folder} ]]; then
         ln --symbolic --verbose ${PWD}/${folder} ${HOME}/.vim/${folder}
     fi
 done
